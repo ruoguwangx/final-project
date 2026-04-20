@@ -1,0 +1,182 @@
+[
+  {
+    "code": "CS5010",
+    "title": "Programming Design Paradigm",
+    "credits": 4,
+    "description": "Introduces object-oriented, functional, and imperative programming paradigms with a focus on design.",
+    "prerequisites": [],
+    "instructor": "Amit Shesh",
+    "schedule": "Mon/Wed 11:45-13:25",
+    "examDate": "2026-05-04",
+    "terms": ["Fall", "Spring"],
+    "faq": {
+      "textbook": "How to Design Programs (Felleisen et al.), free online.",
+      "policy": "Late homework loses 10% per day, max 3 days."
+    }
+  },
+  {
+    "code": "CS5200",
+    "title": "Database Management Systems",
+    "credits": 4,
+    "description": "Relational model, SQL, normalization, transactions, and introduction to NoSQL.",
+    "prerequisites": ["CS5010"],
+    "instructor": "John Alexis Guerra Gomez",
+    "schedule": "Tue/Fri 13:35-15:15",
+    "examDate": "2026-05-05",
+    "terms": ["Fall", "Spring", "Summer"],
+    "faq": {
+      "textbook": "Database System Concepts (Silberschatz).",
+      "policy": "Group projects of 2-3 students."
+    }
+  },
+  {
+    "code": "CS5500",
+    "title": "Foundations of Software Engineering",
+    "credits": 4,
+    "description": "Agile methods, design patterns, testing, version control, and team project.",
+    "prerequisites": ["CS5010"],
+    "instructor": "Mitch Wand",
+    "schedule": "Mon/Wed 15:25-17:05",
+    "examDate": "2026-05-06",
+    "terms": ["Fall", "Spring"],
+    "faq": {
+      "textbook": "Software Engineering (Sommerville, 10th ed.).",
+      "policy": "Team project counts for 40% of the grade."
+    }
+  },
+  {
+    "code": "CS5800",
+    "title": "Algorithms",
+    "credits": 4,
+    "description": "Algorithm design and analysis: divide-and-conquer, DP, greedy, graphs, NP-completeness.",
+    "prerequisites": ["CS5010"],
+    "instructor": "Virgil Pavlu",
+    "schedule": "Tue/Fri 11:45-13:25",
+    "examDate": "2026-05-07",
+    "terms": ["Fall", "Spring", "Summer"],
+    "faq": {
+      "textbook": "Introduction to Algorithms (CLRS, 3rd ed.).",
+      "policy": "Weekly problem sets, no late submissions."
+    }
+  },
+  {
+    "code": "CS6120",
+    "title": "Natural Language Processing",
+    "credits": 4,
+    "description": "Statistical and neural NLP: language models, parsing, embeddings, transformers.",
+    "prerequisites": ["CS5800", "CS6140"],
+    "instructor": "Lu Wang",
+    "schedule": "Mon/Thu 18:00-19:40",
+    "examDate": "2026-05-08",
+    "terms": ["Spring"],
+    "faq": {
+      "textbook": "Speech and Language Processing (Jurafsky & Martin, 3rd ed. draft).",
+      "policy": "Final project required; no written final."
+    }
+  },
+  {
+    "code": "CS6140",
+    "title": "Machine Learning",
+    "credits": 4,
+    "description": "Supervised and unsupervised learning: regression, SVM, trees, clustering, neural nets.",
+    "prerequisites": ["CS5800"],
+    "instructor": "Predrag Radivojac",
+    "schedule": "Tue/Fri 15:25-17:05",
+    "examDate": "2026-05-09",
+    "terms": ["Fall", "Spring"],
+    "faq": {
+      "textbook": "Pattern Recognition and Machine Learning (Bishop).",
+      "policy": "Programming assignments in Python."
+    }
+  },
+  {
+    "code": "CS7180",
+    "title": "Special Topics: Generative AI",
+    "credits": 4,
+    "description": "Current research in generative models: diffusion, LLMs, RLHF, and evaluation.",
+    "prerequisites": ["CS6140"],
+    "instructor": "Byron Wallace",
+    "schedule": "Wed 18:00-21:00",
+    "examDate": "2026-05-10",
+    "terms": ["Fall"],
+    "faq": {
+      "textbook": "Papers; no required book.",
+      "policy": "Paper presentation + capstone project."
+    }
+  },
+  {
+    "code": "CSYE6200",
+    "title": "Concepts of Object-Oriented Design",
+    "credits": 4,
+    "description": "OO principles, UML, Java, design patterns, SOLID, testing.",
+    "prerequisites": [],
+    "instructor": "Harshavardhan Achrekar",
+    "schedule": "Mon/Wed 09:50-11:30",
+    "examDate": "2026-05-04",
+    "terms": ["Fall", "Spring", "Summer"],
+    "faq": {
+      "textbook": "Head First Design Patterns.",
+      "policy": "Individual + group assignments."
+    }
+  },
+  {
+    "code": "CSYE6225",
+    "title": "Network Structures and Cloud Computing",
+    "credits": 4,
+    "description": "Cloud architectures on AWS/GCP, CI/CD, IaC (Terraform), serverless, networking.",
+    "prerequisites": ["CSYE6200"],
+    "instructor": "Tejas Parikh",
+    "schedule": "Tue/Fri 09:50-11:30",
+    "examDate": "2026-05-05",
+    "terms": ["Fall", "Spring"],
+    "faq": {
+      "textbook": "AWS Well-Architected Framework whitepapers.",
+      "policy": "Bring-your-own-cloud; AWS credits provided."
+    }
+  },
+  {
+    "code": "CSYE7245",
+    "title": "Big Data Systems and Intelligence Analytics",
+    "credits": 4,
+    "description": "Spark, Airflow, feature stores, MLOps pipelines, model deployment at scale.",
+    "prerequisites": ["CSYE6225", "CS6140"],
+    "instructor": "Srikanth Krishnamurthy",
+    "schedule": "Mon/Thu 18:00-19:40",
+    "examDate": "2026-05-06",
+    "terms": ["Fall", "Spring"],
+    "faq": {
+      "textbook": "Designing Data-Intensive Applications (Kleppmann).",
+      "policy": "Team capstone with external sponsor."
+    }
+  },
+  {
+    "code": "CSYE7374",
+    "title": "Intro AI Agent Infrastructure",
+    "credits": 4,
+    "description": "Building agentic AI systems: actor models, tool use, orchestration, evaluation.",
+    "prerequisites": ["CSYE6200"],
+    "instructor": "Yusuf Ozbek",
+    "schedule": "Wed 18:00-21:00",
+    "examDate": "2026-05-07",
+    "terms": ["Spring"],
+    "faq": {
+      "textbook": "Selected papers + Akka and LangGraph docs.",
+      "policy": "Final project (this chatbot!) required."
+    }
+  },
+  {
+    "code": "INFO6205",
+    "title": "Program Structure and Algorithms",
+    "credits": 4,
+    "description": "Data structures, algorithm analysis, Java implementations.",
+    "prerequisites": [],
+    "instructor": "Robin Hillyard",
+    "schedule": "Mon/Wed 13:35-15:15",
+    "examDate": "2026-05-08",
+    "terms": ["Fall", "Spring", "Summer"],
+    "faq": {
+      "textbook": "Algorithms (Sedgewick & Wayne, 4th ed.).",
+      "policy": "Weekly labs in Java."
+    }
+  }
+]

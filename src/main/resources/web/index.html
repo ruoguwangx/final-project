@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>NEU Course Chatbot</title>
+    <style>
+        * { box-sizing: border-box; }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+            margin: 0;
+            background: #f4f5f7;
+            color: #1f2328;
+            display: flex;
+            justify-content: center;
+        }
+        .app {
+            width: 100%;
+            max-width: 720px;
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            background: #fff;
+            border-left: 1px solid #e4e7ec;
+            border-right: 1px solid #e4e7ec;
+        }
+        header {
+            padding: 16px 24px;
+            border-bottom: 1px solid #e4e7ec;
+            background: #cc0000;
+            color: #fff;
+        }
+        header h1 { margin: 0; font-size: 18px; font-weight: 600; }
+        header p  { margin: 4px 0 0; font-size: 12px; opacity: .85; }
+
+        #log {
+            flex: 1;
+            overflow-y: auto;
+            padding: 16px 24px;
+        }
+        .bubble {
+            max-width: 75%;
+            padding: 10px 14px;
+            border-radius: 14px;
+            margin: 6px 0;
+            white-space: pre-wrap;
+            line-height: 1.4;
+            font-size: 14px;
+        }
+        .user {
+            background: #cc0000;
+            color: #fff;
+            align-self: flex-end;
+            margin-left: auto;
+            border-bottom-right-radius: 4px;
+        }
+        .bot {
+            background: #eef0f3;
+            color: #1f2328;
+            margin-right: auto;
+            border-bottom-left-radius: 4px;
+        }
+        .meta {
+            font-size: 11px;
+            color: #667085;
+            margin: 0 0 6px 2px;
+        }
+        .row { display: flex; flex-direction: column; }
+
+        form {
+            border-top: 1px solid #e4e7ec;
+            padding: 12px 16px;
+            display: flex;
+            gap: 8px;
+        }
+        input[type=text] {
+            flex: 1;
+            padding: 10px 14px;
+            border-radius: 20px;
+            border: 1px solid #d0d5dd;
+            font-size: 14px;
+            outline: none;
+        }
+        input[type=text]:focus { border-color: #cc0000; }
+        button {
+            padding: 10px 18px;
+            border-radius: 20px;
+            border: none;
+            background: #cc0000;
+            color: #fff;
+            font-weight: 600;
+            cursor: pointer;
+        }
+        button:disabled { opacity: .5; cursor: not-allowed; }
+
+        .suggestions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+            padding: 8px 16px 0;
+        }
+        .suggestions button {
+            background: #fff;
+            color: #cc0000;
+            border: 1px solid #cc0000;
+            padding: 6px 12px;
+            font-size: 12px;
+            font-weight: 500;
+        }
+    </style>
+</head>
+<body>
+<div class="app">
+    <header>
+        <h1>🎓 NEU Course Chatbot</h1>
+        <p>Ask about courses, prerequisites, schedules, instructors, or policies.</p>
+    </header>
+
+    <div id="log"></div>
+
+    <div class="suggestions" id="suggestions">
+        <button type="button" data-q="What are the prerequisites for CS5800?">Prereqs for CS5800</button>
+        <button type="button" data-q="When does CSYE6225 meet?">Schedule CSYE6225</button>
+        <button type="button" data-q="Who teaches CSYE7374?">Instructor CSYE7374</button>
+        <button type="button" data-q="Textbook for CS5010">Textbook CS5010</button>
+        <button type="button" data-q="list all courses">List all courses</button>
+    </div>
+
+    <form id="f">
+        <input id="q" type="text" autocomplete="off" placeholder="Ask about a course…" />
+        <button type="submit">Send</button>
+    </form>
+</div>
+
+<script>
+    const sessionId = 'web-' + Math.random().toString(36).slice(2, 10);
+    const log = document.getElementById('log');
+    const form = document.getElementById('f');
+    const input = document.getElementById('q');
+    const btn = form.querySelector('button');
+
+    function addBubble(text, who, meta) {
+        const row = document.createElement('div');
+        row.className = 'row';
+        if (meta) {
+            const m = document.createElement('div');
+            m.className = 'meta';
+            m.textContent = meta;
+            row.appendChild(m);
+        }
+        const b = document.createElement('div');
+        b.className = 'bubble ' + who;
+        b.textContent = text;
+        row.appendChild(b);
+        log.appendChild(row);
+        log.scrollTop = log.scrollHeight;
+    }
+
+    async function send(text) {
+        addBubble(text, 'user');
+        input.value = '';
+        btn.disabled = true;
+        try {
+            const res = await fetch('/api/chat', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ sessionId, message: text }),
+            });
+            const data = await res.json();
+            const meta = data.intent + (data.entities && data.entities.length
+                    ? ' · ' + data.entities.join(', ') : '');
+            addBubble(data.reply || '(no reply)', 'bot', meta);
+        } catch (e) {
+            addBubble('Network error: ' + e, 'bot');
+        } finally {
+            btn.disabled = false;
+            input.focus();
+        }
+    }
+
+    form.addEventListener('submit', e => {
+        e.preventDefault();
+        const t = input.value.trim();
+        if (t) send(t);
+    });
+
+    document.getElementById('suggestions').addEventListener('click', e => {
+        if (e.target.tagName === 'BUTTON') send(e.target.dataset.q);
+    });
+
+    addBubble('Hi! Ask me about a Northeastern course, e.g. "prereqs for CS5800".', 'bot', 'GREETING');
+    input.focus();
+</script>
+</body>
+</html>
